@@ -1,0 +1,31 @@
+import java.util.Arrays;
+
+class Solution {
+
+    public int minimumBoxes(int[] apple, int[] capacity) {
+
+        // Step 1: Total apples
+        int totalApples = 0;
+        for (int a : apple) {
+            totalApples += a;
+        }
+
+        // Step 2: Sort capacities
+        Arrays.sort(capacity);
+
+        // Step 3: Greedy selection
+        int currentCapacity = 0;
+        int boxesUsed = 0;
+
+        for (int i = capacity.length - 1; i >= 0; i--) {
+            currentCapacity += capacity[i];
+            boxesUsed++;
+
+            if (currentCapacity >= totalApples) {
+                return boxesUsed;
+            }
+        }
+
+        return -1; // safety
+    }
+}
